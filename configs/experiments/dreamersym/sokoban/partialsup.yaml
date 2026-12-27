@@ -1,0 +1,20 @@
+# @package _global_
+
+defaults:
+  - fullsup
+  - _self_
+
+model:
+  symbolic_prediction:
+    # Match finetuning/sokoban/nesy/partialsup, including initial box positions.
+    # Supervise a transition only when all boxes occupy this allowed set.
+    restricted_states:
+      - [1, 1]
+      - [1, 3]
+      - [1, 5]
+      - [4, 1]
+      - [4, 3]
+      - [4, 5]
+      - [2, 1]
+      - [2, 3]
+      - [2, 5]

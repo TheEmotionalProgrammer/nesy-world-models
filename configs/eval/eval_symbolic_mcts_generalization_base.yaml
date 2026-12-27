@@ -1,0 +1,54 @@
+# @package _global_
+
+defaults:
+  - /model: symbolic_size12M
+  - override /hydra/job_logging: disabled
+  - _self_
+
+seed: 0
+device: cpu
+deterministic_run: True
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+
+episodes: 3
+max_steps: 100
+
+checkpoint_discovery:
+  enabled: True
+
+planner:
+  seed: ${seed}
+  num_simulations: 256
+  horizon: 30
+  rollout_depth: 30
+  rollouts_per_node: 1
+  ucb_c: 1
+  discount: 0.99
+  deterministic_model: True
+  deterministic_root_posterior: True
+  stop_on_test_reward: True
+  final_action_selection: visits
+
+output:
+  root: eval_results
+  overwrite_existing: False
+
+reward_override:
+  reward_kind: null
+  reward_outside_penalty: 0
+  goal_reward: 1
+  place_bonus: null
+  remove_penalty: null
+
+layouts:
+  - name: default
+    goal_pos: null
+    agent_start_pos: null
+    agent_start_dir: null
+    goal_positions: null
+    player_pos: null
+    box_positions: null

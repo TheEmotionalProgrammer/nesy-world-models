@@ -1,0 +1,99 @@
+defaults:
+  - _base_
+
+deter: 2048
+hidden: 256
+discrete: 16
+depth: 16
+units: 256
+act: 'SiLU'
+norm: True
+compile: False
+
+encoder:
+  mlp_keys: '^$'
+
+decoder:
+  mlp_keys: '^$'
+
+loss_scales:
+  recon: 1.0
+  rew: 1.0
+  con: 1.0
+  dyn: 1.0
+  rep: 0.1
+  policy: 1.0
+  value: 1.0
+  repval: 0.3
+  swav: 1.0
+  temp: 1.0
+  norm: 1.0
+  sym: 1.0
+  sym_entropy: 1.0
+
+symbolic:
+  symbolic_continue: True
+  free_stoch: 24
+  sym_stoch: 8
+  reward_loss:
+    enabled: True
+  continue_loss:
+    enabled: True
+  entropy:
+    enabled: False
+    weight: 0.0
+    normalize: True
+    target: 0.5
+  position_head:
+    kind: categorical  # categorical | gaussian_cdf | gaussian_softmax
+    gaussian:
+      min_std: 0.05
+      max_std: 2.0
+      std_reg_weight: 0.0
+  pure_planning:
+    planner:
+      num_simulations: 64
+      horizon: 30
+      rollout_depth: 30
+      rollouts_per_node: 1
+      ucb_c: 1.0
+      discount: 0.99
+      deterministic_model: True
+      deterministic_root_posterior: False
+      final_action_selection: visits
+  decode_image_from_explicit_state: False
+  decode_with_predicted_symbolic_state: False
+  predictor:
+    shape: null
+    layers: 2
+    units: ${model.units}
+    act: ${model.act}
+    norm: ${model.norm}
+    device: ${device}
+    outscale: 1.0
+    symlog_inputs: False
+    name: 'symbolic_predictor'
+  explicit_image_decoder:
+    layers: 3
+    units: ${model.units}
+    act: ${model.act}
+    norm: ${model.norm}
+    depth: ${model.depth}
+    mults: [2, 3, 4, 4]
+    kernel_size: 5
+    device: ${device}
+    outscale: 1.0
+    symlog_inputs: False
+    name: 'explicit_symbolic_image_decoder'
+  supervision:
+    enabled: True
+    kind: direct
+    init_weight: 1.0
+    final_weight: 1.0
+    anneal_steps: 1
+    restricted_states: null
+    restricted_state_percentage: null
+    restricted_coordinate_grid_size: null
+    anchor_exclusion_weight: 0.0
+    transition:
+      forward_action_idx: 2

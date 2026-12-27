@@ -1,0 +1,63 @@
+# @package _global_
+
+defaults:
+  - /env: minigrid/fourrooms
+  - override /hydra/job_logging: disabled
+  - _self_
+
+seed: 0
+device: cpu
+deterministic_run: True
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+
+episodes: 9
+max_steps: 100
+render: False
+save_episode_gifs: False
+render_episode_gif_dir: null
+fps: 4
+
+planner:
+  seed: ${seed}
+  num_simulations: 256
+  horizon: 30
+  rollout_depth: 30
+  rollouts_per_node: 1
+  ucb_c: 1
+  discount: 0.99
+  final_action_selection: visits
+
+output:
+  root: eval_results/perfect/minigrid
+
+consistency_check:
+  steps: 100
+  action_sequence: null
+  action_seed: ${seed}
+
+env:
+  # FourRooms geometry. Positions use interior coordinates.
+  # Common presets:
+  #   MiniGrid-small: room_width=3, room_height=3
+  #   MiniGrid-large: room_width=5, room_height=5
+  # Update agent_start_pos and goal_pos when changing the room dimensions.
+  room_width: 5
+  room_height: 5
+  doorway_width: 1
+  tile_size: 16
+
+  # Initial state and goal.
+  random_start: False
+  goal_visible: False
+  agent_start_pos: [8, 4]
+  agent_start_dir: 1 # 0: right, 1: down, 2: left, 3: up
+  goal_pos: [2, 8]
+
+  # Reward.
+  reward_kind: reach_goal
+  reward_outside_penalty: 0.0
+  goal_reward: 1.0

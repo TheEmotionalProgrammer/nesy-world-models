@@ -1,0 +1,13 @@
+*.egg-info
+*.pyc
+.idea
+/logs
+/notebooks
+*~
+.sokoban_cache/
+dist/
+build/
+
+# This copy is vendored into the parent repository; keep all files trackable.
+!*/
+!**

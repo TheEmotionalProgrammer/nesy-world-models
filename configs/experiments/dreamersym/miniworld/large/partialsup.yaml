@@ -1,0 +1,15 @@
+# @package _global_
+
+defaults:
+  - fullsup
+  - _self_
+
+model:
+  symbolic_prediction:
+    restricted_states:
+      - [2.0, -2.0]
+      - [-2.0, 2.0]
+      - [-2.0, -2.0]
+      - [2.0, 2.0]
+    # Same region as NeSy: 0.5 * goal_box_size + agent_radius + 1.1 * forward_step.
+    supervision_radius: 0.315

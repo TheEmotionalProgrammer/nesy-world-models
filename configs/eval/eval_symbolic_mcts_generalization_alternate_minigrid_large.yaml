@@ -1,0 +1,34 @@
+# @package _global_
+
+defaults:
+  - eval_symbolic_mcts_generalization_base
+  - /env: minigrid/fourrooms
+  - _self_
+
+# Alternative challenges (appendix): MiniGrid-large.
+# Replace with the checkpoint of any training seed. The checkpoints of the other
+# seeds of the same method are found automatically.
+checkpoint: outputs/nesy-dreamer/minigrid/<hash>/<run_name>-sd0_task1.pt
+
+output:
+  root: eval_results/alternate_planning
+
+env:
+  room_width: 5
+  room_height: 5
+  doorway_width: 1
+  goal_visible: False
+
+layouts:
+  - name: easy
+    agent_start_pos: [5, 8]
+    goal_pos: [8, 8]
+    agent_start_dir: 0
+  - name: medium
+    agent_start_pos: [2, 8]
+    goal_pos: [8, 8]
+    agent_start_dir: 0
+  - name: hard
+    agent_start_pos: [2, 4]
+    goal_pos: [8, 8]
+    agent_start_dir: 1

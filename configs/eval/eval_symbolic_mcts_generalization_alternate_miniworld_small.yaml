@@ -1,0 +1,39 @@
+# @package _global_
+
+defaults:
+  - eval_symbolic_mcts_generalization_base
+  - /env: miniworld/fourrooms_binary
+  - _self_
+
+# Alternative challenges (appendix): MiniWorld-small.
+# forward_step=0.3, turn_step=30, larger goal/agent threshold.
+# Replace with the checkpoint of any training seed. The checkpoints of the other
+# seeds of the same method are found automatically.
+checkpoint: outputs/nesy-dreamer/miniworld/<hash>/<run_name>-sd0_task1.pt
+
+output:
+  root: eval_results/alternate_planning
+
+env:
+  room_size: 3.0
+  wall_gap: 0.5
+  doorway_size: 1.25
+  forward_step: 0.3
+  turn_step: 30.0
+  goal_box_size: 0.8
+  agent_radius: 0.4
+  goal_visible: False
+
+layouts:
+  - name: easy
+    agent_start_pos: [0.0, 2.0]
+    goal_pos: [2.0, 2.0]
+    agent_start_dir: 0
+  - name: medium
+    agent_start_pos: [-2.0, 2.0]
+    goal_pos: [2.0, 2.0]
+    agent_start_dir: 0
+  - name: hard
+    agent_start_pos: [-2.0, 0.0]
+    goal_pos: [2.0, 2.0]
+    agent_start_dir: 1

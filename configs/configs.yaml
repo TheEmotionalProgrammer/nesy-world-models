@@ -1,0 +1,113 @@
+defaults:
+  - env: sokoban/custom
+  - model: size12M
+  # Disable Hydra's Python logging-to-file (train.log)
+  - override hydra/job_logging: disabled
+  - _self_
+
+logdir: logdir/${now:%Y-%m-%d}/${now:%H-%M-%S}
+weights_root: outputs
+run_suffix: null
+seed: 0
+deterministic_run: True
+device: auto
+
+hydra:
+  run:
+    dir: ${logdir}
+
+batch_size: 16
+batch_length: 32
+
+steps: 2e6
+env_num: 1
+eval_episode_num: 5
+action_repeat: 1
+train_ratio: 16
+time_limit: 100
+
+buffer:
+  batch_size: ${batch_size}
+  batch_length: ${batch_length}
+  max_size: 1e6
+  device: ${device}
+  storage_device: cpu
+
+wandb:
+  enabled: False
+  project: nesy-world-models
+  entity: null
+  name: null
+  group: null
+  tags: []
+  mode: online
+  metric_set: compact
+
+csv:
+  enabled: True
+
+pretrained:
+  checkpoint_path: null
+  phase: auto  # auto | task1 | task2
+  restore_optimizer: False
+  strict: True # generally to be kept true, ensures that the model architecture is exactly the same as the checkpoint
+
+phases:
+  exploration:
+    enabled: False
+    until: 5e5
+    behavior: random  # random | plan2explore | symexplore
+    train:
+      world_model: True
+      reward: False
+      symbolic_supervision: False
+      continue: False
+      actor_value: False
+      repval: False
+  task1:
+    offline: False
+    train:
+      world_model: True
+      reward: True
+      symbolic_supervision: True
+      continue: True
+      actor_value: True
+      repval: True
+    reset: none  # none | actor_value | reward | continue | reward_continue | heads
+    pure_planning: False
+  task2:
+    enabled: False
+    no_spawn_on_prev_goal: False
+    offline: False
+    at_step: 1e6
+    env:
+      goal_pos: null
+      goal_positions: null
+    train:
+      world_model: True
+      reward: True
+      symbolic_supervision: False
+      continue: True
+      actor_value: True
+      repval: False
+    reset: none  # none | actor_value | reward | continue | reward_continue | heads
+    replay: fresh  # fresh | keep_relabelled
+    pure_planning: False
+
+trainer:
+  steps: ${steps}
+  pretrain: 0
+  eval_every: 5e3
+  eval_episode_num: ${eval_episode_num}
+  batch_size: ${batch_size}
+  batch_length: ${batch_length}
+  train_ratio: ${train_ratio}
+  train_video_log: False
+  eval_video_log: False
+  video_pred_log: False
+  train_video_every: 100
+  train_video_every_steps: 10000
+  params_hist_log: False
+  update_log_every: 5e3
+  checkpoint_every: null  # null disables the rolling checkpoint; 0 keeps only the final rolling checkpoint
+  action_repeat: ${action_repeat}

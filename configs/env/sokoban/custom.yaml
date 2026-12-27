@@ -1,0 +1,40 @@
+task: sokoban_custom
+steps: 2e6
+env_num: 1
+eval_episode_num: 5
+action_repeat: 1
+train_ratio: 16
+time_limit: 100
+parallel: thread
+
+seed: ${seed}
+device: ${device}
+
+size: [32, 32]
+encoder:
+  mlp_keys: '$^'
+  cnn_keys: 'image'
+decoder:
+  mlp_keys: '$^'
+  cnn_keys: 'image'
+
+include_box_pos: True
+no_goal_state: False
+random_start: True
+random_box_start: False
+room_size: [7, 7]
+player_pos: [1, 1]
+box_positions:
+  - [2, 1]
+  - [2, 3]
+  - [2, 5]
+goal_positions:
+  - [4, 1]
+  - [4, 3]
+  - [4, 5]
+
+goal_visible: False
+allow_pull: False
+reward_kind: solved_binary
+reward_outside_penalty: 0.0
+goal_reward: 1.0

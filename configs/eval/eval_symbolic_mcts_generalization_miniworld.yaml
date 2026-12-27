@@ -1,0 +1,20 @@
+# @package _global_
+
+defaults:
+  - eval_symbolic_mcts_generalization_base
+  - /env: miniworld/fourrooms_binary
+  - _self_
+
+# Replace with the checkpoint of any training seed. The checkpoints of the other
+# seeds of the same method are found automatically.
+# The movement steps, geometry, and model configuration are read from the checkpoint.
+checkpoint: outputs/nesy-dreamer/miniworld/<hash>/<run_name>-sd0_task1.pt
+
+env:
+  goal_visible: False
+
+layouts:
+  - name: default
+    agent_start_pos: [2, 2]
+    goal_pos: [-2, 2]
+    agent_start_dir: 2 # 0: right, 1: down, 2: left, 3: up

@@ -1,0 +1,60 @@
+# @package _global_
+
+defaults:
+  - /env: sokoban/custom
+  - override /hydra/job_logging: disabled
+  - _self_
+
+seed: 0
+device: cpu
+deterministic_run: True
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+
+episodes: 9
+max_steps: 100
+render: False
+save_episode_gifs: False
+render_episode_gif_dir: null
+fps: 4
+
+planner:
+  seed: ${seed}
+  num_simulations: 256
+  horizon: 30
+  rollout_depth: 30
+  rollouts_per_node: 1
+  ucb_c: 1
+  discount: 0.99
+  final_action_selection: visits
+
+output:
+  root: eval_results/perfect/sokoban
+
+consistency_check:
+  steps: 20
+  action_sequence: null
+  action_seed: ${seed}
+
+env:
+  room_size: [7, 7]
+  random_start: False
+  random_box_start: False
+  allow_pull: False
+  player_pos: [5, 1]
+  box_positions:
+    - [2, 1]
+    - [2, 3]
+    - [2, 5]
+  goal_positions:
+    - [1, 1]
+    - [1, 3]
+    - [1, 5]
+  reward_kind: solved_binary
+  reward_outside_penalty: 0.0
+  goal_reward: 1.0
+  place_bonus: 0.0
+  remove_penalty: 0.0

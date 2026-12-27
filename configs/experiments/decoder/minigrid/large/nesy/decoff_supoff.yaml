@@ -1,0 +1,54 @@
+# @package _global_
+
+defaults:
+  - /configs
+  - override /env: minigrid/fourrooms
+  - override /model: symbolic_size12M
+  - _self_
+
+steps: 1e6
+
+seed: 0
+run_suffix: null
+deterministic_run: True
+device: auto
+
+env:
+  room_width: 5
+  room_height: 5
+  agent_start_pos: [2, 8]
+  goal_pos: [8, 2]
+
+model:
+  decoder:
+    enabled: False
+  symbolic:
+    supervision:
+      enabled: False
+      restricted_states: null
+
+phases:
+  exploration:
+    enabled: True
+    until: 5e5
+    behavior: random
+    train:
+      world_model: True
+      reward: True
+      symbolic_supervision: False
+      continue: True
+      actor_value: False
+      repval: False
+  task1:
+    offline: False
+    train:
+      world_model: True
+      reward: True
+      symbolic_supervision: False
+      continue: True
+      actor_value: True
+      repval: True
+    reset: none
+    pure_planning: False
+  task2:
+    enabled: False

@@ -1,0 +1,53 @@
+# @package _global_
+
+defaults:
+  - eval_symbolic_mcts_generalization_base
+  - /env: sokoban/custom
+  - _self_
+
+# Alternative challenges (appendix): Sokoban.
+# Replace with the checkpoint of any training seed. The checkpoints of the other
+# seeds of the same method are found automatically.
+checkpoint: outputs/nesy-dreamer/sokoban/<hash>/<run_name>-sd0_task1.pt
+
+output:
+  root: eval_results/alternate_planning
+
+env:
+  room_size: [7, 7]
+  random_start: False
+  random_box_start: False
+  allow_pull: False
+  goal_visible: False
+
+layouts:
+  - name: easy
+    player_pos: [3, 1]
+    box_positions:
+      - [2, 1]
+      - [2, 3]
+      - [2, 5]
+    goal_positions:
+      - [1, 1]
+      - [2, 3]
+      - [2, 5]
+  - name: medium
+    player_pos: [3, 1]
+    box_positions:
+      - [2, 1]
+      - [2, 3]
+      - [2, 5]
+    goal_positions:
+      - [1, 1]
+      - [1, 3]
+      - [2, 5]
+  - name: hard
+    player_pos: [3, 1]
+    box_positions:
+      - [2, 1]
+      - [2, 3]
+      - [2, 5]
+    goal_positions:
+      - [1, 1]
+      - [1, 3]
+      - [1, 5]

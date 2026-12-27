@@ -1,0 +1,67 @@
+# @package _global_
+
+defaults:
+  - /configs
+  - override /env: sokoban/custom
+  - override /model: symbolic_size12M
+  - _self_
+
+seed: 0
+run_suffix: mores
+device: auto
+
+model:
+  symbolic:
+    supervision:
+      enabled: True
+      restricted_states:
+      - [1, 1]
+      - [1, 3]
+      - [1, 5]
+      - [4, 1]
+      - [4, 3]
+      - [4, 5]
+      - [2, 1]
+      - [2, 3]
+      - [2, 5]
+    entropy:
+      enabled: True
+      weight: 0.1
+      normalize: True    
+  
+phases:
+  exploration:
+    enabled: False
+  task1:
+    offline: False
+    train:
+      world_model: True
+      reward: True
+      symbolic_supervision: True
+      continue: True
+      actor_value: True
+      repval: True
+    reset: none  # none | actor_value | reward | continue | reward_continue | heads
+    pure_planning: False
+  task2:
+    enabled: True
+    no_spawn_on_prev_goal: False
+    offline: True
+    at_step: 1e6
+    env:
+      goal_pos: null
+      goal_positions: 
+      - [1, 1]
+      - [1, 3]
+      - [1, 5]
+    train:
+      world_model: False
+      reward: False
+      symbolic_supervision: False
+      continue: False
+      actor_value: True
+      repval: False
+    reset: actor_value  # none | actor_value | reward | continue | reward_continue | heads
+    replay: keep_relabelled  # fresh | keep_relabelled
+    pure_planning: False
+

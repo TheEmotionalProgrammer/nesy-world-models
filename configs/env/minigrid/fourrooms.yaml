@@ -1,0 +1,36 @@
+task: minigrid_fourrooms
+steps: 2e6
+env_num: 1
+eval_episode_num: 5
+action_repeat: 1
+train_ratio: 16
+time_limit: 100
+parallel: thread
+
+seed: ${seed}
+device: ${device}
+
+size: [64, 64]
+encoder:
+  mlp_keys: '^$'
+  cnn_keys: 'image'
+decoder:
+  mlp_keys: '^$'
+  cnn_keys: 'image'
+
+room_width: 3
+room_height: 3
+doorway_width: 1
+tile_size: 16
+random_start: True
+highlight: False
+actions: simple
+include_agent_pos: True
+no_goal_state: False
+goal_visible: False
+agent_start_pos: [1, 5]
+agent_start_dir: 0
+goal_pos: [5, 1]
+reward_kind: null
+reward_outside_penalty: 0.0
+goal_reward: 1.0

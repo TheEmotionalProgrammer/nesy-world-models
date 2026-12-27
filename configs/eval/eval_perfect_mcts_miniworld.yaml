@@ -1,0 +1,72 @@
+# @package _global_
+
+defaults:
+  - /env: miniworld/fourrooms_binary
+  - override /hydra/job_logging: disabled
+  - _self_
+
+seed: 0
+device: cpu
+deterministic_run: True
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+
+episodes: 9
+max_steps: 100
+render: False
+save_episode_gifs: False
+render_episode_gif_dir: null
+fps: 4
+
+planner:
+  seed: ${seed}
+  num_simulations: 256
+  horizon: 30
+  rollout_depth: 30
+  rollouts_per_node: 1
+  ucb_c: 1
+  discount: 0.99
+  final_action_selection: visits
+
+output:
+  root: eval_results/perfect/miniworld
+
+consistency_check:
+  steps: 100
+  tolerance: 1e-5
+  action_sequence: null
+  action_seed: ${seed}
+
+env:
+  # FourRooms geometry.
+  # Common presets:
+  #   MiniWorld-small: forward_step=0.3, turn_step=30, goal_box_size=0.8, agent_radius=0.4
+  #   MiniWorld-large: forward_step=0.15, turn_step=15, goal_box_size=0.1, agent_radius=0.1
+  room_size: 3.0
+  wall_gap: 0.5
+  doorway_size: 1.25
+
+  # Motion.
+  forward_step: 0.3
+  turn_step: 30.0
+
+  # The square goal marker side length. The environment's effective goal
+  # threshold is 0.5 * goal_box_size + agent_radius + 1.1 * forward_step.
+  # agent_radius only affects this threshold, not the collision radius.
+  goal_box_size: 0.8
+  agent_radius: 0.4
+
+  # Initial state and goal.
+  continuous_agent_pos: True
+  random_start: False
+  goal_visible: False
+  agent_start_pos: [2, -2]
+  agent_start_dir: 1 # 0: right, 1: down, 2: left, 3: up
+  goal_pos: [-2, 2]
+
+  # Reward.
+  reward_outside_penalty: 0.0
+  goal_reward: 1.0

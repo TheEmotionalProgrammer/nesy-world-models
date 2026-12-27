@@ -1,0 +1,13 @@
+# @package _global_
+
+defaults:
+  - fullsup
+  - _self_
+
+model:
+  symbolic_prediction:
+    restricted_states:
+      - [2, 8]
+      - [8, 2]
+      - [8, 8]
+      - [2, 2]
