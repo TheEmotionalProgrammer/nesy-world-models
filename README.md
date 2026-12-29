@@ -6,16 +6,15 @@ Models* (AAMAS 2027), by Isidoro Tamassia, Lennert De Smet, and Giuseppe Marra (
 The code covers:
 
 - [**Training**](#training-and-imagination-finetuning) of NeSy-WMs with full,
-  partial, or no symbolic supervision, and of the Dreamer baselines (Figure 4).
-- [**Zero-shot adaptation by imagination finetuning (E2)**](#training-and-imagination-finetuning):
-  offline adaptation, without collecting data in the test task (Figure 3).
-- [**Zero-shot adaptation by planning (E1)**](#zero-shot-adaptation-by-planning): MCTS with the learned NeSy-WMs (Table 1).
-- **Ablations**: NeSy-WMs [without neurosymbolic prediction](#ablations)
-  (Figure 4) and [without a decoder](#decoder-free-ablation) (appendix).
+  partial, or no symbolic supervision, and of the Dreamer baselines.
+- [**Zero-shot adaptation by imagination finetuning**](#training-and-imagination-finetuning):
+  offline adaptation, without collecting data in the test task.
+- [**Zero-shot adaptation by planning**](#zero-shot-adaptation-by-planning): MCTS with the learned NeSy-WMs.
+- **Ablations**: NeSy-WMs [without neurosymbolic prediction](#ablations) and [without a decoder](#decoder-free-ablation).
 
 ## Setup
 
-The experiments use Python 3.12 and PyTorch 2.8.  Run all commands from the repository root.
+We used Python 3.12 and PyTorch 2.8.  Run all commands from the repository root.
 
 ```bash
 python3.12 -m venv .venv
@@ -59,13 +58,13 @@ Each command trains one model. To train several, repeat it with a different
 | Dreamer (new AC+R+C) | `finetuning/<env>/dreamer/heads` |
 | Dreamer (WM unfrozen) | `finetuning/<env>/dreamer/unfrozen` |
 
-Figure 3 shows the finetuning phase of these runs. In Figure 4, the
+Figure 3 in the paper shows the finetuning phase of these runs. In Figure 4, the
 "sup. + pred.", "no sup.", and "Dreamer" curves are the training phase of the
 `fullsup`, `nosup`, and `unfrozen` runs.
 
 ### Ablations
 
-"NeSy-WM (no pred.)" in Figure 4 is Dreamer with an auxiliary head that predicts
+"NeSy-WM (no pred.)" in Figure 4 in the paper is Dreamer with an auxiliary head that predicts
 the symbols, and with standard neural reward and continuation heads. In the paper, we used seeds 0 to 4. These runs
 have no finetuning phase. 
 
@@ -81,7 +80,7 @@ supervised versions, which are not reported in the paper.
 
 ### Decoder-free ablation
 
-These appendix runs have no finetuning phase. The configs are in
+These appendix runs in the paper have no finetuning phase. The configs are in
 `configs/experiments/decoder/<env>/`. In the paper, we ran seeds 0 to 2.
 
 | Method | Config |
